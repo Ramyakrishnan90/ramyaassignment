@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>RAMYA ORTHO HOSPITAL - Landing & Receptionist</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+<style>
+
+
+/* Make the whole page transparent so video shows */
+body {
+  background: transparent;
+}
+
+/* Remove white background from all containers and cards */
+.container, .row, .col, .card {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Keep header text above video */
+.hospital-header {
+  background: transparent;
+  position: relative;
+  z-index: 1;
+ 
+}
+
+/* Make video fill background */
+#bgVideo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+
+  /* Existing styles... */
+ #bgVideo {
+      position: fixed;
+      top: 0px;
+      left: 0px;
+     
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+      capacity: 0.5;
+    }
+
+
+
+  /* Rest of your styles... */
+
+  
+
+/* General styles */
+body {
+  font-family: 'Times New Roman', Times, serif, sans-serif;
+  margin: 100px 0;
+}
+section {
+  padding: 60px 15px;
+}
+.hospital-header {
+  text-align: center;
+  color: black;
+  padding: px px px;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+}
+.card-custom {
+  background: blue(255,255,255,0.9);
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+.profile-img {
+  border-radius: 50%;
+  object-fit: cover;
+  border: none;
+  max-width: 70%;
+  height: auto;
+}
+
+/* CSS-only modal */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top:0; left:0; right:0; bottom:0;
+  background: rgba(0,0,0,0.7);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+}
+.modal-box {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  max-width: 350px;
+  width: 100%;
+  text-align: center;
+}
+#login:target, #addsuccess:target, #editsuccess:target {
+  display: flex;
+}
+.close-btn {
+  display: inline-block;
+  padding: 4px 10px;
+  margin-top: 10px;
+  background: #ccc;
+  color: red;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+}
+#reception-panel { display: none; }
+#panel:target #reception-panel { display: block; }
+
+/* Footer */
+.footer {
+  background-color: red;
+  padding: 50px 0;
+  text-align: center;
+}
+.footer h5 {
+  color: red;
+  margin-bottom: 15px;
+  border-bottom: 2px solid rgba(255,255,255,0.4);
+  display: inline-block;
+  padding-bottom: 5px;
+}
+.footer a {
+  color: pink;
+  text-decoration: none;
+}
+.footer a:hover { color: #00c3ff; }
+.social-icons a {
+  margin-right: 10px;
+  font-size: 20px;
+ 
+}
+.newsletter input {
+  border: none;
+  padding: 8px;
+  width: 70%;
+}
+.newsletter button {
+  border: none;
+  padding: 8px 15px;
+  background: #00c3ff;
+  color: pink;
+  padding: 8px 15px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .hospital-header {
+    padding: 80px 10px 30px;
+    font-size: 14px;
+  }
+  section {
+    padding: 40px 10px;
+  }
+  #bgVideo {
+    opacity: 0.3; /* Reduced opacity for mobile */
+  }
+}
+@media (max-width: 576px) {
+  .hospital-header h1 {
+    font-size: 20px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Background video -->
+<video autoplay muted loop id="bgVideo">
+  <source src="istockphoto-1289297900-640_adpp_is.mp4" type="video/mp4" />
+</video>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">RAMYA ORTHO HOSPITAL</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div id="navbarNav" class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#doctors">Doctors</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        <li class="nav-item"><a class="nav-link text-warning" href="#login">Login</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Header -->
+<section class="hospital-header mt-5 pt-5">
+  <h1>WELCOME TO RAMYA ORTHO HOSPITAL!</h1>
+  <p>Your Health, Our Priority</p>
+</section>
+<!-- Login Modal -->
+  <div id="login" class="modal-overlay">
+    <div class="modal-box">
+      <h4>Receptionist Login</h4>
+      <form action="#panel" method="get">
+        <input type="text" name="username" placeholder="Username" class="form-control mb-2" required>
+        <input type="password" name="password" placeholder="Password" class="form-control mb-2" required>
+        <button type="submit" class="btn btn-primary w-100">Login</button>
+      </form>
+      <a href="#" class="close-btn">Close</a>
+    </div>
+  </div>
+
+  <!-- Receptionist Panel -->
+  <div id="panel">
+    <section id="reception-panel" class="container">
+      <h2 class="text-center mb-4">Receptionist Panel</h2>
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <!-- Add Patient -->
+          <form action="#addsuccess" method="get" class="card-custom">
+            <h5>Add Patient</h5>
+            <input type="text" class="form-control mb-2" placeholder="Full Name" name="fullname" pattern=".{3,}" required>
+            <input type="number" class="form-control mb-2" placeholder="Age" name="age" min="0" max="120" required>
+            <input type="text" class="form-control mb-2" placeholder="Blood Group" name="bloodgroup" pattern="^(A|B|AB|O)[+-]$" required>
+            <input type="tel" class="form-control mb-2" placeholder="Phone Number" name="phone" pattern="[0-9]{10}" required>
+            <textarea class="form-control mb-2" placeholder="Address" name="address" required></textarea>
+            <button class="btn btn-success w-100">Add Patient</button>
+          </form>
+        </div>
+        <div class="col-lg-6">
+          <!-- Search Patient -->
+          <form method="get" class="card-custom mb-4">
+            <h5>Search Patient</h5>
+            <input type="text" class="form-control mb-2" placeholder="Registration Number or Phone" name="search">
+            <button class="btn btn-info w-100">Search</button>
+          </form>
+          <!-- Edit/Disable Patient -->
+          <form action="#editsuccess" method="get" class="card-custom">
+            <h5>Edit/Disable Patient</h5>
+            <input type="text" class="form-control mb-2" placeholder="Registration Number" name="regno" required>
+            <input type="text" class="form-control mb-2" placeholder="New Name" name="newname" pattern=".{3,}" required>
+            <textarea class="form-control mb-2" placeholder="New Address" name="newaddress" required></textarea>
+            <div class="d-flex gap-2">
+              <button class="btn btn-warning w-50">Save</button>
+              <button class="btn btn-danger w-50">Disable</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Add Success -->
+  <div id="addsuccess" class="modal-overlay">
+    <div class="modal-box">
+      <h5 class="text-success">✅ Patient Added Successfully</h5>
+      <a href="#panel" class="close-btn">OK</a>
+    </div>
+  </div>
+
+  <!-- Edit Success -->
+  <div id="editsuccess" class="modal-overlay">
+    <div class="modal-box">
+      <h5 class="text-primary">✏ Patient Details Updated Successfully</h5>
+      <a href="#panel" class="close-btn">OK</a>
+    </div>
+  </div>
+
+  <!-- Doctors -->
+  <section id="doctors" class="bg-light">
+  <div class="container">
+    <h3 class="text-center mb-4">Doctor Details</h3>
+    <div class="row g-4 justify-content-center">
+      <div class="col-lg-6 col-md-6 col-sm-12">
+        <div class="card-custom text-center">
+          <img src="docter1.jpg" class="profile-img img-fluid mb-2" alt="Doctor" />
+          <p><strong>Dr. Ganesh</strong></p>
+          <p>MBBS, MD, MS, UK</p>
+          <p>Senior Consultant</p>
+          <p>Orthopedic Surgeon - Chennai</p>
+        </div>
+      </div>
+      <div class="col-lg-6 col-md-6 col-sm-12">
+        <div class="card-custom text-center">
+          <img src="docter4.avif" class="profile-img img-fluid mb-2" alt="Doctor" />
+          <p><strong>Dr. Ravi Kumar</strong></p>
+          <p>MBBS, MD, MS PHYSIO, Australia</p>
+          <p>Physiotherapist - Chennai</p>
+        </div>
+      </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" style="background:#e9ecef;">
+    <div class="container">
+      <h3 class="text-center mb-4">Emergency Contact</h3>
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-6 col-sm-12">
+          <div class="card-custom text-center">
+            <img src="ambulance.webp" class="profile-img mb-2" alt="Ambulance" />
+            <p><strong>Ambulance Service</strong><br>Call: 102</p>
+            <p>24/7 Emergency Ambulance Service
+Our hospital provides round-the-clock ambulance services to ensure rapid response during medical emergencies. Each ambulance is equipped with modern life-saving equipment and staffed by trained paramedics to deliver immediate care while en route to the hospital.
+We are committed to saving lives with speed, safety, and compassion.
+
+📞 Emergency Contact: +91-9876543210</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-sm-12">
+          <div class="card-custom text-center">
+            <img src="nirmala.avif" class="profile-img mb-2" alt="Emergency and casuality Doctor" />
+            <p><strong>Dr. S. Nirmala</strong><br>At Ramya Ortho Hospital, our Emergency and Casualty Department is staffed with experienced doctors who are available 24x7 to handle urgent and critical medical situations. Whether it's an accident, trauma, heart-related issue, or sudden illness, our emergency doctors are trained to provide immediate diagnosis, stabilization, and life-saving care.
+
+💉 Fully equipped emergency room
+
+🕒 Rapid response within the golden hour
+
+👨‍⚕ Expert trauma and critical care team
+
+🚑 Seamless coordination with ambulance services
+
+📞 Emergency Help Desk: +91-9876543210</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <!-- About -->
+<section id="about" style="background:#fff;">
+  <div class="container">
+    <h3 class="text-center mb-3">About Us</h3>
+    <div class="text-center mb-4">
+      <img src="hospital-building.jpg" alt="Ramya Ortho Hospital" class="img-fluid rounded shadow" style="max-width: 600px;">
+    </div>
+      <p class="text-center">Ramya Ortho Hospital is a trusted and specialized orthopedic care center committed to excellence in medical treatment, compassion, and patient well-being. We are proud to serve the community with high-quality, affordable, and accessible healthcare.
+
+Our team of experienced orthopedic surgeons, physiotherapists, and medical staff provide personalized treatment for bone, joint, and muscle disorders. From joint replacements to fracture management, trauma care to rehabilitation, we ensure complete orthopedic solutions under one roof.
+
+We are equipped with:
+
+Advanced operation theaters
+
+Digital X-ray and lab services
+
+Physiotherapy and rehabilitation center
+
+24/7 emergency trauma care
+
+Online registration and appointments
+
+Our goal is to restore mobility, reduce pain, and improve quality of life — all with care, commitment, and clinical excellence....</p>
+    </div>
+  </section>
+<section id="services" class="py-5 bg-light">
+  <div class="container text-center">
+    <h2 class="mb-4">Our Services</h2>
+    <img src="service.jpg" alt="Hospital Services" class="img-fluid rounded mb-4" style="max-height:300px;">
+  </div>
+</section>
+      <h3 class="text-center mb-3">Our Services</h3>
+      <p class="text-center">At Ramya Ortho Hospital, we offer a full spectrum of advanced orthopedic services designed to treat conditions related to bones, joints, muscles, ligaments, and spine. Our aim is to restore mobility, relieve pain, and help patients return to their normal lives as quickly and safely as possible.
+
+🦴 Key Orthopedic Services We Provide:
+Fracture Care & Trauma Management
+Emergency treatment for bone fractures, dislocations, and orthopedic injuries.
+
+Joint Replacement Surgery
+Total and partial replacement of knees, hips, and shoulders using the latest surgical techniques.
+
+Arthroscopy (Keyhole Surgery)
+Minimally invasive procedures for joint repair with quicker recovery.
+
+Spine Care & Surgery
+Diagnosis and treatment of spine disorders such as slip discs, sciatica, and spinal stenosis.
+
+Pediatric Orthopedics
+Specialized care for bone and joint problems in children.
+
+Sports Injury Treatment
+Non-surgical and surgical care for ligament tears, tendon injuries, and rehabilitation.
+
+Physiotherapy & Rehabilitation
+Post-operative recovery programs and chronic pain management by licensed therapists.
+
+Osteoporosis Screening & Bone Health
+Early detection and management of weak or brittle bones.
+
+...</p>
+    </div>
+  </section>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-lg-3 col-md-6 col-sm-12">
+        <h5>GET IN TOUCH</h5>
+        <p>We’re here to help you with all your healthcare needs.</p>
+        <p><i class="bi bi-geo-alt"></i> 123, Chennai, India</p>
+        <p><i class="bi bi-envelope"></i> reception@example.com</p>
+        <p><i class="bi bi-telephone"></i> 7907732546</p>
+      </div>
+      <div class="col-lg-3 col-md-6 col-sm-12">
+        <h5>QUICK LINKS</h5>
+        <p><a href="#">Home</a></p>
+        <p><a href="#">About Us</a></p>
+        <p><a href="#">Our Services</a></p>
+        <p><a href="#">Contact Us</a></p>
+      </div>
+      <div class="col-lg-3 col-md-6 col-sm-12">
+        <h5>POPULAR LINKS</h5>
+        <p><a href="#">Home</a></p>
+        <p><a href="#">About Us</a></p>
+        <p><a href="#">Our Services</a></p>
+        <p><a href="#">Meet The Team</a></p>
+      </div>
+      <div class="col-lg-3 col-md-6 col-sm-12">
+        <h5>NEWSLETTER</h5>
+        <div class="newsletter mb-3">
+          <input type="email" placeholder="Your Email Address">
+          <button>Sign Up</button>
+        </div>
+        <h6>FOLLOW US</h6>
+        <div class="social-icons">
+          <a href="#"><i class="bi bi-twitter"></i></a>
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-linkedin"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
